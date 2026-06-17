@@ -1,5 +1,5 @@
-ru_url <- function(uni) {
-  paste0("https://", uni, ".r-universe.dev/api/packages/BiocFHIR")
+ru_url <- function(pkg, uni) {
+  paste0("https://", uni, ".r-universe.dev/api/packages/", pkg)
 }
 
 wrap_field <- function(x, width = 78, indent = 8) {
@@ -13,7 +13,7 @@ wrap_field <- function(x, width = 78, indent = 8) {
 fmt_deps <- function(deps, role) {
   x <- deps[deps$role == role, ]
   if (!nrow(x)) return(NULL)
-
+  
   paste(
     ifelse(
       is.na(x$version),
@@ -42,7 +42,6 @@ fmt_titles <- function(x) {
   paste0(x$title, collapse = ",\n\t")
 }
 
-
 has <- function(x, a_file) {
   if (length(x) == 0) return(NA_character_)
   any(
@@ -69,7 +68,7 @@ has <- function(x, a_file) {
 #' 
 #' @export
 prepareView <- function(pkg, uni) {
-  df <- jsonlite::fromJSON(ru_url(url))
+  df <- jsonlite::fromJSON(ru_url(pkg, uni))
   fields <- list(
     Package = df$Package,
     Version = df$Version,
@@ -112,3 +111,4 @@ prepareView <- function(pkg, uni) {
 #  fields <- prepareView(pkg, uni)
 #  jsonlite::write_json(fields, save_path)
 #}
+
